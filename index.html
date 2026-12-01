@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>10 second Color Wheel</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #121212;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="Circle" width="300" height="300"></canvas>
+
+<script>
+  const canvas = document.getElementById('Circle');
+  const ctx = canvas.getContext('2d');
+
+  
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const radius = 100;
+  const duration = 10000; 
+  const colors = ['#809bce', '#b8e0d2', '#8093f1', '#d6eadf', '#eac4d5'];
+
+  let colorIndex = 0;
+  let startTime = null;
+
+  function draw(timestamp) {
+    if (!startTime) startTime = timestamp;
+    
+
+    const elapsed = timestamp - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    
+    const startAngle = -Math.PI / 2;
+    const endAngle = startAngle + (Math.PI * 2 * progress);
+
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+    ctx.strokeStyle = colors[colorIndex];
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    
+    if (progress < 1) {
+      requestAnimationFrame(draw);
+    } else {
+     
+      startTime = timestamp;
+      colorIndex = (colorIndex + 1) % colors.length;
+      requestAnimationFrame(draw);
+    }
+  }
+
+  
+  requestAnimationFrame(draw);
+</script>
+
+</body>
+</html>
